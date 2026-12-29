@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grand marché · UCL MARKET PLACE</title><link rel="manifest" href="ucl-v3-manifest.json"><link rel="icon" href="ucl-v3-icon-192.png"><style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#14213a;--mut:#667089;--pri:#1b3a6b;--gold:#c8901a;--ok:#16a34a;--bad:#dc2626;--bd:#e0e5f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1628;--card:#17233d;--tx:#eef2fb;--mut:#9aa6c2;--pri:#3d67b5;--bd:#28365a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+#app{max-width:620px;margin:0 auto;padding:0 14px 90px}
+.hero{background:linear-gradient(135deg,#14243d,#1f3b66);color:#fff;border-radius:0 0 26px 26px;padding:20px 18px;margin:0 -14px 16px}
+.hero h1{margin:0;font-size:23px;font-weight:800;background:linear-gradient(180deg,#fff1b8,#ffd24a 50%,#c8901a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}.hero p{margin:4px 0 0;opacity:.85;font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:0 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 10px}
+label{font-size:12px;color:var(--mut);font-weight:600}
+button,.btn{font:inherit;border:0;border-radius:11px;padding:10px 14px;cursor:pointer;background:var(--pri);color:#fff;font-weight:600;text-decoration:none;display:inline-block;text-align:center}
+button.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}button.ok{background:var(--ok)}button.bad{background:var(--bad)}button.gold{background:var(--gold)}button.s{padding:6px 10px;font-size:12px}.w{width:100%;display:block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:12px}.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;background:var(--bd)}
+.t-ok{background:#16a34a22;color:var(--ok)}.t-bad{background:#dc262622;color:var(--bad)}.t-w{background:#f59e0b22;color:#b45309}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1 0 auto;background:none;color:var(--mut);font-size:11px;padding:6px 12px;min-width:68px}nav button.on{color:var(--gold)}nav i{display:block;font-style:normal;font-size:19px}
+.pgrid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:560px){.pgrid{grid-template-columns:1fr 1fr}}
+.pc{display:block;background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;color:var(--tx);text-decoration:none}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bd)}.pc .b{padding:12px}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:13px}
+.main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--bd)}.th{width:60px;height:60px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}
+.thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--bd)}
+.cat{display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;color:var(--tx);text-decoration:none}
+.price{font-weight:800;color:var(--gold)}
+.pay{border:2px dashed var(--gold);border-radius:14px;padding:12px;margin:10px 0}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#14243d;color:#fff;padding:10px 16px;border-radius:12px;z-index:9;display:none;max-width:90%}
+a{color:var(--pri)}.opt{border:2px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;background:var(--card)}
+.slide{overflow:hidden;border-radius:14px;margin:0 0 14px}.track{display:flex;width:max-content;animation:defile linear infinite}.track:hover,.track:active{animation-play-state:paused}
+.track a{display:block;position:relative;margin-right:10px;color:#fff;text-decoration:none}.track img{height:170px;width:170px;object-fit:cover;border-radius:14px;display:block}.track.promo img{width:auto}
+.track span{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(0,0,0,.68);border-radius:9px;padding:4px 8px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes defile{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.slide{overflow-x:auto}.track{animation:none}}
+body{background:color-mix(in srgb,#ea580c 8%,var(--bg))}.hero{background:linear-gradient(135deg,#7c2d92,#c2410c)}
+.pc{border:2px solid color-mix(in srgb,#ea580c 45%,var(--card))}.card{border-top:4px solid #c2410c}
+.pgrid .cat{border:2px solid #7c3aed;border-left-width:9px;background:color-mix(in srgb,#7c3aed 13%,var(--card))}.pgrid .cat:nth-child(3n+2){border-color:#059669;background:color-mix(in srgb,#059669 13%,var(--card))}.pgrid .cat:nth-child(3n){border-color:#db2777;background:color-mix(in srgb,#db2777 13%,var(--card))}
+.ico{width:28px;height:28px;border-radius:8px;display:block;margin:0 auto}
+</style><style>.msg{max-width:80%;padding:8px 11px;border-radius:14px;margin:6px 0;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere}.msg.me{margin-left:auto;background:#1d4ed8;color:#fff}.msg img{max-width:100%;border-radius:10px;display:block}.round{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#fff}</style></head><body><div id="app"></div><div id="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="ucl-images.js"></script>
+<script>
+const sb=supabase.createClient('https://azgcdenovlfkuvlveikg.supabase.co','sb_publishable_oM1VkDKoZasnoC82rFCtmw_XTf8upk2');
+const $=s=>document.querySelector(s),val=i=>(($('#'+i)||{}).value||'').trim();
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F=n=>Number(n||0).toLocaleString('fr-FR')+' F';
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+const qp=new URLSearchParams(location.search),V=qp.get('v')||'',S=qp.get('s'),P=qp.get('p');
+let chat=qp.get('chat'),pending=null,timer;
+const seller=V==='vendeur';
+const rpc=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw r.error;return r.data};
+const logo=u=>`<img class="round" src="${esc(u||window.SHOPLOGO||'')}" alt="">`;
+const hero=(t,p)=>`<div class="hero"><div class="row" style="flex-wrap:nowrap">${logo()}<div><h1>${t}</h1><p>${p||''}</p></div></div></div>`;
+let nav=()=>seller?`<nav><button onclick="location.href='boutique.html'">🏬<br>Ma boutique</button><button class="on" onclick="location.href='marche.html?v=vendeur'">💬<br>Discussions<span data-unread="v"></span></button></nav>`:`<nav>${[['','🛒','Grand marché'],['visites','🕘','Mes visites'],['discussions','💬','Discussions']].map(([k,i,l])=>`<button class="${V===k?'on':''}" onclick="location.href='marche.html?v=${k}'">${i}<br>${l}${k==='discussions'?'<span data-unread="b"></span>':''}</button>`).join('')}</nav>`;
+const notifBtn=()=>window.Notification&&Notification.permission==='granted'?'':'<button class="g w" onclick="askNotif()" style="margin-bottom:10px">🔔 Activer les notifications</button>';
+async function market(){const l=await rpc('market_products');const cats=[...new Set(l.map(p=>p.category||'Autre'))];
+$('#app').innerHTML=hero('Grand marché','Tous les vendeurs, au même endroit')+`<input id="q" type="search" placeholder="🔎 Produit ou boutique"><select id="c"><option value="">Toutes les catégories</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select><select id="o"><option value="">Les plus récents</option><option value="1">Prix croissant</option><option value="-1">Prix décroissant</option></select><div id="list"></div><p class="mut">Vérifiez toujours l’article avant de payer.</p>`+nav();
+const draw=()=>{const q=val('q').toLowerCase(),c=val('c'),o=Number(val('o'));let x=l.filter(p=>(!c||(p.category||'Autre')===c)&&(p.name+' '+p.shop+' '+p.description).toLowerCase().includes(q));if(o)x=[...x].sort((a,b)=>o*(a.price-b.price));
+$('#list').innerHTML=cats.map(k=>{const g=x.filter(p=>(p.category||'Autre')===k);return g.length?`<h2>${esc(k)}</h2><div class="pgrid">${g.map(p=>`<a class="pc" href="boutique.html?b=${encodeURIComponent(p.slug)}&p=${p.id}"><img src="${esc(p.image||'')}" alt="" loading="lazy"><div class="b"><div class="row sp"><b>${esc(p.name)}</b><span class="price">${F(p.price)}</span></div><div class="row">${logo(p.logo)}<span class="mut">${esc(p.shop)}</span></div>${p.kind==='physical'&&p.stock===0?'<span class="tag t-bad">Épuisé</span>':''}</div></a>`).join('')}</div>`:''}).join('')||'<p class="mut">Aucun produit trouvé.</p>'};
+['q','c','o'].forEach(i=>$('#'+i).oninput=draw);draw()}
+function visits(){let v=[];try{v=JSON.parse(localStorage.getItem('ucl_visits'))||[]}catch(e){}
+$('#app').innerHTML=hero('Mes visites','Les boutiques que vous avez vues')+(v.map(x=>`<a class="card row" style="text-decoration:none;color:inherit" href="boutique.html?b=${encodeURIComponent(x.slug)}">${logo(x.logo)}<b>${esc(x.name)}</b></a>`).join('')||'<p class="mut">Aucune boutique visitée.</p>')+nav()}
+async function list(){let l=[];if(seller){const{data}=await sb.auth.getSession();if(!data.session)return location.replace('index.html');l=await rpc('chat_list',{p_key:null})}else if(chatKey())l=await rpc('chat_list',{p_key:chatKey()});
+$('#app').innerHTML=hero(seller?'Discussions clients':'Mes discussions','')+notifBtn()+(l.map(c=>`<a class="card row" style="text-decoration:none;color:inherit;flex-wrap:nowrap" href="marche.html?v=${seller?'vendeur':'discussions'}&chat=${c.id}">${seller?'👤':logo(c.logo)}<div style="flex:1;min-width:0"><b>${esc(seller?c.buyer+' · '+c.phone:c.shop)}</b><div class="mut">${esc(String(c.last||'').slice(0,60))}</div></div>${c.unread?`<span class="tag t-bad">${c.unread}</span>`:''}</a>`).join('')||'<p class="mut">Aucune discussion.</p>')+nav()}
+async function start(){const{data:p}=await sb.from('products').select('name,images,shop_id').eq('id',P).single();
+if(p)pending={img:(p.images||[])[0]||null,text:'Bonjour, est-ce que cet article est toujours disponible ? « '+p.name+' »'};
+let b=null;try{b=JSON.parse(localStorage.getItem('ucl_buyer'))}catch(e){}
+if(!b){$('#app').innerHTML=hero('Contacter le vendeur','Une seule fois')+`<div class="card"><label>Votre nom</label><input id="n"><label>Votre numéro</label><input id="t" type="tel"><button class="w" onclick="saveBuyer()">Continuer</button><p class="mut">Vos discussions restent sur ce téléphone.</p></div>`+nav();return}
+try{chat=await rpc('chat_start',{p_key:chatKey(true),p_shop:S,p_name:b.n,p_phone:b.t});talk()}catch(e){toast(e.message)}}
+function saveBuyer(){const n=val('n'),t=val('t').replace(/\D/g,'');if(n.length<2||t.length<8)return toast('Indiquez votre nom et votre numéro');localStorage.setItem('ucl_buyer',JSON.stringify({n,t}));start()}
+const key=()=>seller?null:chatKey();
+async function talk(){$('#app').innerHTML=`<div id="head"></div>${notifBtn()}<div id="msgs"></div><div class="card">${pending&&pending.img?`<img id="prev" src="${esc(pending.img)}" alt="" style="width:110px;border-radius:10px">`:''}<textarea id="m" rows="3" maxlength="1000" placeholder="Votre message">${esc(pending?pending.text:'')}</textarea>${seller?`<div class="row">${['Oui, c’est disponible.','Désolé, c’est épuisé.','Je peux livrer aujourd’hui.'].map(r=>`<button class="s g" onclick="$('#m').value='${r}'">${r}</button>`).join('')}</div>`:''}<label>📷 Joindre une photo</label><input id="f" type="file" accept="image/*"><button id="send" class="w" onclick="send()">Envoyer</button></div>`+nav();
+await refresh(true);clearInterval(timer);timer=setInterval(()=>refresh(),8000)}
+let count=-1;
+async function refresh(first){if(document.hidden&&!first)return;try{const d=await rpc('chat_get',{p_chat:chat,p_key:key()});
+$('#head').innerHTML=seller?hero(esc(d.buyer),esc(d.phone)):`<a href="boutique.html?b=${encodeURIComponent(d.slug)}" style="text-decoration:none;color:inherit"><div class="card row">${logo(d.logo)}<b>${esc(d.shop)}</b></div></a>`;
+if(first)count=-1;if(d.messages.length!==count){count=d.messages.length;$('#msgs').innerHTML=d.messages.map(m=>`<div class="msg ${m.from_seller===seller?'me':''}">${m.image_url?`<a href="${esc(m.image_url)}" target="_blank" rel="noopener"><img src="${esc(m.image_url)}" alt="Photo"></a>`:''}${esc(m.body||'')}</div>`).join('');$('#send').scrollIntoView({block:'end'})}}catch(e){if(first)toast(e.message)}}
+const shrink=f=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1000/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.75)};i.onerror=rej;i.src=URL.createObjectURL(f)});
+async function send(){const b=$('#send'),body=val('m'),f=$('#f').files[0];let img=pending&&pending.img;if(!body&&!f&&!img)return;b.disabled=true;
+try{const a={p_chat:chat,p_key:key()};
+if(img){await rpc('chat_send',{...a,p_body:f?'':body,p_image:img})}
+if(f){const n=crypto.randomUUID()+'.jpg',u=await sb.storage.from('chat-images').upload(n,await shrink(f),{contentType:'image/jpeg'});if(u.error)throw u.error;await rpc('chat_send',{...a,p_body:body,p_image:sb.storage.from('chat-images').getPublicUrl(n).data.publicUrl})}
+else if(!img)await rpc('chat_send',{...a,p_body:body,p_image:null});
+pending=null;const pv=$('#prev');if(pv)pv.remove();$('#m').value='';$('#f').value='';await refresh(true)}catch(e){toast(e.message)}b.disabled=false}
+addEventListener('DOMContentLoaded',()=>{const run=chat?talk:qp.get('cmd')?commander:S&&P?start:V==='visites'?visits:V==='favoris'?favoris:V==='stats'?stats:V==='admin'?admin:V==='discussions'||seller?list:market;
+Promise.resolve(run()).catch(e=>{$('#app').innerHTML=hero('Erreur','')+`<div class="card">${esc(e.message)}</div>`+nav()})});
+</script><script src="ucl-chat.js"></script><script src="ucl-plus.js"></script></body></html>
